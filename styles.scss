@@ -1,0 +1,113 @@
+.ncc-page-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 2rem;
+  flex-wrap: wrap;
+
+  /* Mobile: Stacking Image (above) then Text (below) */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  // New Image Wrapper Styles
+  .image-wrapper {
+    width: 100%;
+    margin-bottom: 0;
+    order: -1;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 400px; /* Limit size on mobile */
+      margin: 0 auto;
+      object-fit: cover;
+    }
+  }
+
+  // Content Styles
+  .content {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    h1 {
+    }
+
+    p {
+      font-size: clamp(1.125rem,.807rem + 1.591vw, 1.6rem);
+      line-height: clamp(1.55rem, 1.111rem + 1.591vw, 2.2rem);
+    }
+  }
+
+  // --- Tablet and small desktop (TWO-COLUMN LAYOUT STARTS HERE)---
+  @media (min-width: 768px) {
+    padding: 3rem 2rem;
+    min-height: 280px;
+
+    // Default styles for no image
+    .content {
+      max-width: 900px;
+      text-align: left;
+    }
+
+    // Layout change when .has-image is present: Text left, Image right
+    &.has-image {
+      flex-direction: row;
+      align-items: flex-start;
+      justify-content: space-between;
+
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+      gap: 2rem;
+
+      .content {
+        width: 60%;
+        max-width: none;
+        margin: 0;
+      }
+
+      .image-wrapper {
+        width: 40%;
+        max-width: 280px;
+        order: 0;
+
+        img {
+          height: 280px;
+          border-radius: 8px;
+        }
+      }
+    }
+  }
+
+  // --- Large screens / Desktop ---
+  @media (min-width: 1200px) {
+    padding: 4rem 0;
+    min-height: 280px;
+
+    // Default styles for no image
+    .content {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    // Adjusting column sizes for larger screens
+    &.has-image {
+      .content {
+        width: 65%;
+      }
+      .image-wrapper {
+        width: 35%;
+        max-width: 350px;
+
+        img {
+          height: 350px;
+        }
+      }
+    }
+  }
+}

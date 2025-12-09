@@ -1,0 +1,26 @@
+{# Page banner #}
+{% set title = title|default('Page title') %}
+{% set description = description|default(null) %}
+{% set brand = brand|default('default') %}
+{% set image = image|default(null) %}
+
+{# Build the modifier classes array #}
+{% set modifier_classes = [] %}
+{% if image %}
+    {% set modifier_classes = modifier_classes|merge(['has-image']) %}
+{% endif %}
+
+<section class="ncc-page-banner ncc-page-banner--{{ brand|e }} {{ modifier_classes|join(' ') }}" aria-labelledby="page-banner-title">
+  <div class="content">
+    <h1 id="page-banner-title">{{ title|e }}</h1>
+    {% if description %}
+      <p class="lead">{{ description|e }}</p>
+    {% endif %}
+  </div>
+
+  {% if image %}
+    <div class="image-wrapper">
+      <img src="{{ image.src }}" alt="{{ image.alt }}" />
+    </div>
+  {% endif %}
+</section>
